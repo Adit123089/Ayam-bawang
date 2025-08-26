@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indomie Ayam Bawang</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      background: #f7f7f7 url('https://i.ibb.co/dGqrfpj/dino-bg.png') repeat-x;
+      background-size: contain;
+      color: #333;
+      animation: scrollBg 20s linear infinite;
+    }
+    @keyframes scrollBg {
+      from { background-position-x: 0; }
+      to { background-position-x: -1000px; }
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #fff;
+      border-bottom: 2px solid #000;
+    }
+    header h1 {
+      font-size: 2em;
+      color: #000;
+    }
+    .products {
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+    .card {
+      background: #fff;
+      border: 3px solid #000;
+      border-radius: 5px;
+      width: 300px;
+      box-shadow: 5px 5px 0 #000;
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 100%;
+      border-bottom: 2px solid #000;
+    }
+    .card-content {
+      padding: 15px;
+    }
+    .card-content h3 {
+      margin: 0 0 10px;
+      font-size: 1.5em;
+      color: #000;
+    }
+    .price {
+      font-weight: bold;
+      margin: 5px 0;
+      color: #d12b2b;
+    }
+    .desc {
+      font-size: 0.9em;
+      color: #333;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.8em;
+      background: #fff;
+      border-top: 2px solid #000;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Indomie Ayam Bawang</h1>
+  </header>
+
+  <section class="products" id="product-list"></section>
+
+  <footer>
+    © <span id="year"></span> Pasdom Grand Pacet
+  </footer>
+
+  <script>
+    const products = [
+      {
+        name: "Indomie Ayam Bawang",
+        price: 100000,
+        desc: "Isi: 40 bks/pack | Rak A2B | QTY: 37 | Kode barang: 8889686010015",
+        img: "https://www.astronauts.id/p/indomie-kuah-ayam-bawang-mie-instan-69gram?srsltid=AfmBOooZ84aUEgYl8ZnruZSIr5M_5k1L8LRY1YaMTlx77cRfUfz_XfCQ"
+      }
+    ];
+
+    function toIDR(number) {
+      return number.toLocaleString("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
+    }
+
+    const productList = document.getElementById("product-list");
+    products.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.name}">
+        <div class="card-content">
+          <h3>${p.name}</h3>
+          <div class="price">${toIDR(p.price)}</div>
+          <div class="desc">${p.desc}</div>
+        </div>
+      `;
+      productList.appendChild(card);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
